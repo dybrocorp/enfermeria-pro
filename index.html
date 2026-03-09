@@ -9,83 +9,87 @@
 <style>
 
 body{
-margin:0;
 font-family:Arial;
-background:#f5f9ff;
-color:#333;
+margin:0;
+background:#f4f8ff;
 }
 
 header{
 background:#0a6cff;
 color:white;
-padding:60px 20px;
 text-align:center;
-}
-
-header h1{
-font-size:50px;
-margin:0;
-}
-
-header p{
-font-size:20px;
-margin-top:10px;
-}
-
-.btn{
-display:inline-block;
-margin-top:25px;
-padding:15px 35px;
-background:white;
-color:#0a6cff;
-border-radius:8px;
-text-decoration:none;
-font-weight:bold;
+padding:60px;
 }
 
 section{
-padding:70px 20px;
+padding:50px;
 text-align:center;
 }
 
-.features{
+.tools{
 display:flex;
-justify-content:center;
 flex-wrap:wrap;
+justify-content:center;
 gap:30px;
-margin-top:40px;
 }
 
 .card{
 background:white;
+padding:25px;
 width:280px;
-padding:30px;
-border-radius:12px;
+border-radius:10px;
 box-shadow:0 10px 20px rgba(0,0,0,0.1);
-transition:0.3s;
 }
 
-.card:hover{
-transform:translateY(-5px);
+input{
+padding:10px;
+margin:5px;
+width:80%;
 }
 
-.card h3{
-color:#0a6cff;
-}
-
-.download{
+button{
+padding:10px 20px;
 background:#0a6cff;
 color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
 }
 
 footer{
 background:#111;
 color:white;
 text-align:center;
-padding:25px;
+padding:20px;
 }
 
 </style>
+
+<script>
+
+function calcularIMC(){
+let peso=document.getElementById("peso").value;
+let altura=document.getElementById("altura").value;
+let imc=peso/(altura*altura);
+document.getElementById("resultadoIMC").innerHTML="IMC: "+imc.toFixed(2);
+}
+
+function calcularGoteo(){
+let ml=document.getElementById("ml").value;
+let tiempo=document.getElementById("tiempo").value;
+let goteo=(ml*20)/tiempo;
+document.getElementById("resultadoGoteo").innerHTML="Gotas/min: "+goteo.toFixed(0);
+}
+
+function calcularDosis(){
+let dosis=document.getElementById("dosis").value;
+let peso=document.getElementById("pesodosis").value;
+let total=dosis*peso;
+document.getElementById("resultadoDosis").innerHTML="Dosis total: "+total+" mg";
+}
+
+</script>
+
 </head>
 
 <body>
@@ -93,63 +97,70 @@ padding:25px;
 <header>
 
 <h1>💉 Enfermería Pro</h1>
-
-<p>La app inteligente para profesionales de enfermería</p>
-
-<a class="btn" href="#">Descargar App</a>
+<p>Herramientas profesionales para enfermería</p>
 
 </header>
 
 <section>
 
-<h2>Herramientas profesionales</h2>
+<h2>Herramientas Médicas</h2>
 
-<div class="features">
-
-<div class="card">
-<h3>💊 Calculadoras médicas</h3>
-<p>Dosis, IMC, goteo, medicamentos y más.</p>
-</div>
+<div class="tools">
 
 <div class="card">
-<h3>📋 Registro de pacientes</h3>
-<p>Organiza información clínica fácilmente.</p>
+
+<h3>📊 Calculadora IMC</h3>
+
+<input id="peso" placeholder="Peso kg">
+<input id="altura" placeholder="Altura metros">
+
+<br><br>
+
+<button onclick="calcularIMC()">Calcular</button>
+
+<p id="resultadoIMC"></p>
+
 </div>
 
 <div class="card">
-<h3>📚 Guías clínicas</h3>
-<p>Protocolos y procedimientos de enfermería.</p>
+
+<h3>💧 Calculadora de Goteo</h3>
+
+<input id="ml" placeholder="ml a pasar">
+<input id="tiempo" placeholder="Tiempo minutos">
+
+<br><br>
+
+<button onclick="calcularGoteo()">Calcular</button>
+
+<p id="resultadoGoteo"></p>
+
 </div>
 
 <div class="card">
-<h3>⏱ Control de turnos</h3>
-<p>Organiza horarios y actividades médicas.</p>
-</div>
+
+<h3>💊 Calculadora de Dosis</h3>
+
+<input id="dosis" placeholder="mg por kg">
+<input id="pesodosis" placeholder="Peso paciente">
+
+<br><br>
+
+<button onclick="calcularDosis()">Calcular</button>
+
+<p id="resultadoDosis"></p>
 
 </div>
 
-</section>
-
-<section class="download">
-
-<h2>Descarga Enfermería Pro</h2>
-
-<p>Disponible pronto para Android y iOS</p>
-
-<a class="btn" href="#">Descargar</a>
+</div>
 
 </section>
 
 <footer>
 
-<p>© 2026 Enfermería Pro</p>
+© 2026 Enfermería Pro
 
 </footer>
-
-</body>
-</html>
-Descargar App
-</button>
 
 </body>
 </html>
